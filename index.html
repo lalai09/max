@@ -3,401 +3,343 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#7357ee">
-<title>Quizly — Nhập mã đề</title>
+<title>Nối Từ</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap');
-:root{--bg:#f7f8fc;--ink:#22243c;--muted:#8990a5;--line:#eaeaf3;--p:#7357ee;--pd:#5d42d1;--ps:#f0ecff;--g:#159b75;--gs:#e9f8f1;--r:#e45b70;--rs:#fff0f2}
-*{box-sizing:border-box}
-body{margin:0;color:var(--ink);background:var(--bg);font:14px/1.7 "Be Vietnam Pro",sans-serif;-webkit-font-smoothing:antialiased}
-button,input{font:inherit}button{cursor:pointer;transition:background .2s,border-color .2s}
-button:focus-visible,input:focus-visible{outline:3px solid #b9aaff;outline-offset:3px}
-button:disabled{opacity:.42;cursor:not-allowed}
-h1,h2,p{margin:0}.hide{display:none!important}.muted{color:var(--muted)}.small{font-size:12px}
-svg{width:18px;height:18px;flex-shrink:0}
-.topbar{height:68px;background:rgba(255,255,255,.92);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;backdrop-filter:blur(16px)}
-.topbar-inner{max-width:1080px;height:100%;margin:auto;padding:0 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;letter-spacing:-1px}
-.brand i{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#9479ff,#6848df)}
-.brand span{color:var(--p)}
-.hr{display:flex;gap:10px;align-items:center}
-#timer,.nav-btn{display:flex;align-items:center;gap:8px;background:var(--ps);color:var(--p);padding:9px 14px;border:0;border-radius:12px;font-weight:700;font-size:13px;font-variant-numeric:tabular-nums}
-#timer.urgent{color:var(--r);background:var(--rs)}
-main{max-width:560px;margin:32px auto 50px;padding:0 16px}
-.card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 1px 2px rgba(43,35,88,.04),0 10px 30px rgba(43,35,88,.05);padding:24px;margin-bottom:16px}
-.eyebrow{font-size:11px;font-weight:700;color:var(--p);letter-spacing:1.8px;text-transform:uppercase;margin-bottom:6px}
-h1{font-size:26px;letter-spacing:-.9px;font-weight:800;margin-bottom:6px}
-#code{width:100%;font-size:34px;font-weight:800;letter-spacing:14px;text-align:center;padding:12px;border:1.5px solid var(--line);border-radius:14px;margin:18px 0 12px;color:var(--p)}
-#code:focus{border-color:var(--p)}
-#msg{min-height:22px;margin-top:10px;font-size:12px;text-align:center;color:var(--r)}
-.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;border:1px solid var(--line);border-radius:11px;padding:10px 16px;background:#fff;color:var(--ink);font-size:13px;font-weight:600}
-.btn:hover:not(:disabled){border-color:#c9bdf9;background:#fcfaff}
-.pri{background:var(--p);color:#fff;border-color:var(--p);box-shadow:0 5px 12px #7357ee1c}
-.pri:hover:not(:disabled){background:var(--pd);border-color:var(--pd)}
-.wide{width:100%;padding:13px}
-.info{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 18px}
-.chip{font-size:11px;font-weight:600;background:var(--ps);color:var(--p);padding:5px 11px;border-radius:8px}
-.chip.w{background:#fff7e7;color:#bd851f}
-.time-input{display:flex;align-items:center;justify-content:space-between;background:#f8f9fc;border:1px solid var(--line);padding:8px 13px;border-radius:11px;margin:8px 0 4px}
-.time-input input{width:90px;border:0;background:transparent;color:var(--ink);font-size:19px;font-weight:700}
-.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid var(--line);cursor:pointer}
-.toggle-row strong{display:block;font-size:13px;font-weight:600}.toggle-row small{display:block;font-size:11px;color:var(--muted)}
-.switch{position:relative;display:inline-flex;flex-shrink:0}
-.switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0}
-.track{width:38px;height:22px;background:#e4e6ef;border-radius:100px;transition:.2s;pointer-events:none}
-.track:after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;background:#fff;border-radius:50%;box-shadow:0 1px 3px #0001;transition:.2s}
-.switch input:checked+.track{background:var(--p)}.switch input:checked+.track:after{transform:translateX(16px)}
-.switch input:focus-visible+.track{outline:3px solid #b9aaff;outline-offset:3px}
+  :root {
+    color-scheme: dark;
+    --bg: #0b0f17; --card: #141a26; --card2: #1a2232; --line: rgba(255,255,255,.10);
+    --text: #f4f7ff; --dim: #7d8aa0; --ok: #4ade80; --warn: #fbbf24; --err: #f87171; --blue: #8ab4ff;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.4 "Segoe UI", system-ui, -apple-system, sans-serif; }
+  body { min-height: 100vh; display: flex; justify-content: center; padding: 18px 12px; }
+  .wrap { width: 100%; max-width: 440px; }
 
-body.exam{overflow:hidden}
-body.exam main{max-width:760px;height:calc(100dvh - 68px);margin:0 auto;padding:14px 16px}
-#s2{height:100%}
-#s2 .card{height:100%;display:flex;flex-direction:column;padding:18px 20px;margin:0}
-.top2{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.top2 .eyebrow{margin:0}
-.pill{color:var(--p);background:var(--ps);font-size:10px;font-weight:600;border-radius:8px;padding:5px 10px}
-.pt{height:5px;background:#eeedf6;border-radius:100px;overflow:hidden}
-.pf{height:100%;background:linear-gradient(90deg,#9b83ff,#7357ee);width:0;transition:width .25s}
-.qc{flex:1;min-height:0;overflow-y:auto;padding-top:18px}
-.qtext{font-size:19px;font-weight:700;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
-.help{font-size:11px;color:var(--muted);margin:6px 0 14px}
-.opt{display:flex;align-items:flex-start;gap:14px;width:100%;text-align:left;padding:12px 14px;margin-bottom:8px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font-size:13.5px}
-button.opt:hover{border-color:#c9bdf9;background:#fcfaff}
-.opt .k{flex-shrink:0;width:31px;height:31px;display:grid;place-items:center;border-radius:10px;background:#f5f6fa;color:#868ba0;font-size:12px;font-weight:700}
-.opt .ot{padding-top:4px;white-space:pre-wrap;overflow-wrap:anywhere;flex:1}
-.opt .mk{margin-left:auto;align-self:center;color:var(--p);font-weight:700}
-.opt.sel{border-color:var(--p);background:#f8f5ff}.opt.sel .k{background:var(--p);color:#fff}
-.opt.right{background:var(--gs);border-color:#94d6bf}.opt.right .k{background:var(--g);color:#fff}
-.opt.wrong{background:var(--rs);border-color:#f3aaba}.opt.wrong .k{background:var(--r);color:#fff}
-button.opt.wrong:hover{background:var(--rs);border-color:#f3aaba}button.opt.right:hover{background:var(--gs);border-color:#94d6bf}
-.opt:disabled{opacity:.55;cursor:default}.opt.wrong:disabled,.opt.right:disabled{opacity:1}
-.fb{flex-shrink:0;margin-top:10px;padding:10px 14px;border-radius:12px;font-size:12.5px;font-weight:600}
-.fb.ok{background:var(--gs);color:var(--g)}.fb.bad{background:var(--rs);color:var(--r)}
-.qn{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:14px;margin-top:10px}
-.navigator{display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(100% - 32px);max-width:400px;max-height:82dvh;overflow:auto;z-index:40;padding:22px;box-shadow:0 20px 60px rgba(34,36,60,.28)}
-#s2.nav-open .navigator{display:block}
-.bd{display:none;position:fixed;inset:0;background:rgba(34,36,60,.4);z-index:30}#s2.nav-open .bd{display:block}
-.nh{display:flex;justify-content:space-between;align-items:center}.nh h2{font-size:14px}
-.nc{border:0;background:#f5f6fa;color:var(--muted);width:30px;height:30px;border-radius:9px}
-.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:18px 0}
-.grid button{border:1px solid var(--line);background:#fafafe;color:#9196aa;border-radius:9px;padding:9px 0;font-size:11px;font-weight:600}
-.grid .done{background:var(--ps);color:var(--p);border-color:#e3dafc}.grid .now{background:var(--p);color:#fff;border-color:var(--p)}
-.res{text-align:center}
-.score{font-size:46px;font-weight:800;line-height:1.3;color:var(--p);letter-spacing:-1px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
-.stat{padding:14px 6px;border-radius:13px;background:#f8f9fc}.stat strong{display:block;font-size:22px}.stat span{font-size:10px;color:var(--muted)}
-.stat.good{background:var(--gs);color:var(--g)}.stat.bad{background:var(--rs);color:var(--r)}
-.ra{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.rv{padding:20px}.rv .qtext{font-size:16px;margin:10px 0 16px}.rv .opt{font-size:12.5px;cursor:default}.rv .opt:last-child{margin-bottom:0}
-.badge{font-size:10px;font-weight:600;padding:4px 9px;border-radius:7px}
-.badge.good{background:var(--gs);color:var(--g)}.badge.bad{background:var(--rs);color:var(--r)}.badge.neutral{background:#f3f4f8;color:var(--muted)}
-@media(max-width:720px){.grid{grid-template-columns:repeat(8,1fr)}}
+  /* viền cầu vồng như bảng trong app */
+  .frame { position: relative; border-radius: 18px; padding: 2px; overflow: hidden; }
+  .frame::before { content: ""; position: absolute; inset: -60%;
+    background: conic-gradient(from 0deg, #5b8cff, #a76bff, #ff6bb5, #ffb86b, #6bffb8, #5b8cff);
+    animation: spin 7s linear infinite; opacity: .85; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .frame::before { animation: none; } }
+  .panel { position: relative; background: var(--bg); border-radius: 16px; padding: 12px; }
+
+  header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  header h1 { margin: 0; font-size: 17px; font-weight: 800; color: var(--blue); letter-spacing: .2px; }
+  .sp { flex: 1; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--dim);
+    background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--dim); }
+  .dot.ok { background: var(--ok); box-shadow: 0 0 6px var(--ok); }
+  .dot.err { background: var(--err); }
+  .dot.warn { background: var(--warn); }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; }
+  .row1 { display: flex; align-items: baseline; gap: 8px; }
+  .cap { font-size: 11px; font-weight: 700; color: var(--dim); }
+  .current { font-size: 17px; font-weight: 800; }
+  .score { margin-left: auto; font-weight: 800; font-size: 14px; }
+  .score .m { color: var(--ok); } .score .o { color: #ff9f9f; } .score .c { color: #5b6a82; }
+
+  .bestrow { display: flex; align-items: center; gap: 8px; margin-top: 8px; min-height: 40px; }
+  .arrow { color: var(--dim); font-weight: 800; font-size: 18px; }
+  button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+  .best { font-size: 26px; font-weight: 800; padding: 2px 6px; margin: -2px -6px; border-radius: 10px; text-align: left; }
+  .best:hover { background: rgba(255,255,255,.07); }
+  .badge { margin-left: auto; font-size: 12px; font-weight: 800; padding: 2px 10px; border-radius: 8px;
+    background: rgba(255,255,255,.08); }
+  .a { color: var(--dim); }
+
+  .alts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .alt { background: rgba(255,255,255,.08); border-radius: 9px; padding: 3px 10px; font-weight: 700; font-size: 14px; }
+  .alt:hover { background: rgba(255,255,255,.15); }
+
+  .note { color: var(--warn); font-size: 13px; font-weight: 700; margin-top: 8px; display: none; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; max-height: 52vh; overflow-y: auto; padding: 2px; }
+  .chip { border-radius: 10px; padding: 5px 11px; font-weight: 700; font-size: 14px; border: 1px solid; transition: transform .08s; }
+  .chip:hover { transform: translateY(-1px); filter: brightness(1.2); }
+  .chip.sent { outline: 2px solid var(--ok); }
+  .msg { color: var(--dim); font-size: 14px; padding: 12px 4px; }
+
+  .k-dead { background: rgba(255,92,122,.16); border-color: #ff5c7a; color: #ffb3c1; }
+  .k-trap { background: rgba(255,159,67,.18); border-color: #ff9f43; color: #ffcc80; }
+  .k-risk-trap { background: rgba(255,215,0,.18); border-color: #ffd700; color: #fff3b0; }
+  .k-risk-dead { background: rgba(147,112,219,.18); border-color: #9370db; color: #d4c1ff; }
+  .k-ok { background: rgba(0,255,204,.10); border-color: #00ffcc; color: #e6fffb; }
+  .chip .a { color: inherit; opacity: .55; }
+
+  footer { display: flex; gap: 8px; margin-top: 12px; }
+  footer .btn { flex: 1; padding: 9px 8px; border-radius: 11px; font-weight: 700; font-size: 14px;
+    background: var(--card2); border: 1px solid var(--line); }
+  footer .btn:hover { background: #222c42; }
+  footer .btn.on { border-color: var(--ok); color: var(--ok); }
+  footer .btn.small { flex: 0 0 48px; }
+
+  #toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(20px); opacity: 0;
+    background: #222c42; border: 1px solid var(--line); padding: 8px 16px; border-radius: 999px;
+    font-weight: 700; transition: .2s; pointer-events: none; max-width: 90vw; }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  #toast.err { color: var(--err); }
+
+  .hint { display: none; margin-bottom: 10px; padding: 9px 12px; border-radius: 12px; font-size: 13px; line-height: 1.55;
+    background: rgba(248,113,113,.10); border: 1px solid rgba(248,113,113,.45); color: #fecaca; }
+  .hint a { color: var(--blue); font-weight: 700; }
+  .hint ol { margin: 4px 0 0; padding-left: 20px; }
+  .help { margin-top: 12px; color: var(--dim); font-size: 12px; line-height: 1.5; text-align: center; }
 </style>
 </head>
 <body>
-<header class="topbar"><div class="topbar-inner">
-  <div class="brand"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg></i><span style="color:var(--ink)">quizly<span>.</span></span></div>
-  <div class="hr">
-    <button type="button" class="nav-btn hide" id="navBtn" aria-label="Xem tiến độ làm bài">▦ <span id="navCount">0/0</span></button>
-    <div id="timer" class="hide" role="timer">⏱ <span id="timerText">00:00</span></div>
-  </div>
-</div></header>
+<div class="wrap">
+  <div class="frame"><div class="panel">
+    <header>
+      <h1>Nối Từ</h1>
+      <span class="sp"></span>
+      <span class="pill" id="conn"><span class="dot" id="connDot"></span><span id="connTxt">Đang tìm app…</span></span>
+    </header>
 
-<main>
-<section id="s1">
-  <div class="card">
-    <div class="eyebrow">Quizly</div>
-    <h1>Nhập mã đề</h1>
-    <p class="muted small">Nhập mã gồm 4 chữ số do người tạo đề cung cấp.</p>
-    <input id="code" inputmode="numeric" maxlength="4" placeholder="0000" autocomplete="off" aria-label="Mã đề 4 số">
-    <button class="btn pri wide" id="go" disabled>Tìm đề</button>
-    <div id="msg" role="status" aria-live="polite"></div>
-  </div>
-</section>
+    <div class="hint" id="hint"></div>
 
-<section id="s1b" class="hide">
-  <div class="card">
-    <div class="eyebrow" id="codeTag"></div>
-    <h1 id="qTitle"></h1>
-    <div class="info" id="info"></div>
-    <label class="small" style="font-weight:600" for="mins">Thời gian làm bài</label>
-    <div class="time-input"><input type="number" id="mins" value="30" min="0" max="1440" step="1"><span class="muted small">phút</span></div>
-    <p class="muted small" style="margin-bottom:14px">Đặt bằng 0 để luyện tập không giới hạn.</p>
-    <label class="toggle-row" for="shq"><div><strong>Xáo câu hỏi</strong><small>Làm mới thứ tự trong đề</small></div><span class="switch"><input type="checkbox" id="shq"><span class="track"></span></span></label>
-    <label class="toggle-row" for="sho"><div><strong>Xáo đáp án</strong><small>Thử thách khả năng ghi nhớ</small></div><span class="switch"><input type="checkbox" id="sho"><span class="track"></span></span></label>
-    <label class="toggle-row" for="instant"><div><strong>Trả lời từng câu</strong><small>Bấm Kiểm tra để biết đúng sai ngay</small></div><span class="switch"><input type="checkbox" id="instant"><span class="track"></span></span></label>
-    <button class="btn pri wide" id="start" style="margin-top:14px">Bắt đầu làm bài →</button>
-    <button class="btn wide" id="back" style="margin-top:10px">← Nhập mã khác</button>
-  </div>
-</section>
+    <div class="card">
+      <div class="row1">
+        <span class="cap">Từ</span><span class="current" id="current">—</span>
+        <span class="score" id="score"></span>
+      </div>
+      <div class="bestrow" id="bestrow"></div>
+      <div class="alts" id="alts"></div>
+      <div class="note" id="note"></div>
+    </div>
 
-<section id="s2" class="hide">
-  <div class="bd" id="bd"></div>
-  <div class="card">
-    <div class="top2"><div class="eyebrow" id="qno"></div><div class="pill">Chọn một đáp án</div></div>
-    <div class="pt"><div class="pf" id="pf"></div></div>
-    <div class="qc">
-      <div class="qtext" id="qtext"></div>
-      <p class="help">Nhấn lại vào đáp án đã chọn để bỏ chọn.</p>
-      <div id="opts" role="group" aria-label="Các lựa chọn"></div>
-    </div>
-    <div class="fb hide" id="fb" role="status" aria-live="polite"></div>
-    <div class="qn">
-      <button class="btn" id="prev">← Câu trước</button>
-      <button class="btn pri" id="next">Câu tiếp theo →</button>
-    </div>
-  </div>
-  <aside class="card navigator">
-    <div class="nh"><h2>Tiến độ làm bài</h2><button type="button" class="nc" id="nc" aria-label="Đóng">✕</button></div>
-    <p class="muted small" id="prog"></p>
-    <div class="grid" id="grid"></div>
-    <button class="btn pri wide" id="submit">✓ Nộp bài</button>
-  </aside>
-</section>
+    <div class="chips" id="chips"></div>
 
-<section id="s3" class="hide">
-  <div class="card res">
-    <div class="eyebrow">Hoàn thành</div>
-    <h1>Kết quả bài làm</h1>
-    <p class="muted small" id="sub"></p>
-    <div class="score" id="pt"></div>
-    <div class="muted small" id="sl">ĐIỂM / 10</div>
-    <div class="stats">
-      <div class="stat good"><strong id="rc">0</strong><span>Câu đúng</span></div>
-      <div class="stat bad"><strong id="wc">0</strong><span>Sai / bỏ trống</span></div>
-      <div class="stat"><strong id="uc">0</strong><span>Không chấm điểm</span></div>
-    </div>
-    <p class="muted small" id="detail" style="margin-bottom:16px"></p>
-    <div class="ra">
-      <button class="btn pri" id="again">↻ Làm lại</button>
-      <button class="btn" id="home">Nhập mã khác</button>
-    </div>
-  </div>
-  <h2 style="font-size:16px;margin:24px 0 14px">Xem lại bài làm</h2>
-  <div id="rev"></div>
-</section>
-</main>
+    <footer>
+      <button class="btn" id="modeBtn" title="Đổi cách app gõ vào game">📋 Dán</button>
+      <button class="btn" id="autoBtn" title="Tự động nối khi đối thủ ra từ">⚡ Tắt</button>
+      <button class="btn small" id="resetBtn" title="Ván mới (xóa danh sách từ đã dùng)">🗑</button>
+    </footer>
+    <div class="help">Bấm một từ để app tự gõ từ đó vào game · bấm chuột phải (hoặc giữ lâu) để đánh dấu từ không hợp lệ.<br>
+      Hãy mở trang này ở <b>cửa sổ trình duyệt riêng</b>, không để cùng tab với game.</div>
+  </div></div>
+</div>
+<div id="toast"></div>
 
 <script>
-// Đọc đề bằng REST API của Realtime Database, không cần thư viện Firebase
-const DB = "https://code-9b836-default-rtdb.asia-southeast1.firebasedatabase.app";
-const $ = s => document.querySelector(s);
-const letter = i => String.fromCharCode(65 + i);
-let quiz = null, Q = [], ans = [], cur = 0, wrongPicks = [], solved = [], tries = [];
-let instantMode = false, tick = null, deadline = 0, done = false;
+(() => {
+  'use strict';
+  const PORTS = [8765, 8766, 8767, 8768, 8769];
+  const KIND_LABEL = { dead: 'Cụt', trap: 'Bẫy', ok: 'Ổn', 'risk-trap': 'Rủi ro', 'risk-dead': 'Rủi ro' };
+  const KIND_COLOR = { dead: '#ff5c7a', trap: '#ff9f43', ok: '#4ade80', 'risk-trap': '#ffd166', 'risk-dead': '#c4b5fd' };
+  const KIND_MARK = { dead: '✓ ', trap: '★ ', 'risk-trap': '✗ ', 'risk-dead': '✗ ', ok: '' };
+  const $ = id => document.getElementById(id);
 
-const show = id => {
-  ["s1","s1b","s2","s3"].forEach(n => $("#"+n).classList.toggle("hide", n !== id));
-  document.body.classList.toggle("exam", id === "s2");
-  $("#s2").classList.remove("nav-open");
-  $("#navBtn").classList.toggle("hide", id !== "s2");
-  window.scrollTo(0, 0);
-};
-const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  let base = '';            // http://127.0.0.1:PORT
+  let lastRev = -1;
+  let state = null;
+  let busyUntil = 0;
 
-$("#code").oninput = e => {
-  e.target.value = e.target.value.replace(/\D/g, "").slice(0, 4);
-  $("#go").disabled = e.target.value.length !== 4;
-  $("#msg").textContent = "";
-};
-$("#code").onkeydown = e => { if (e.key === "Enter" && !$("#go").disabled) $("#go").click(); };
-
-$("#go").onclick = async () => {
-  const code = $("#code").value, msg = $("#msg");
-  $("#go").disabled = true;
-  msg.style.color = "var(--muted)"; msg.textContent = "Đang tìm đề…";
-  try {
-    const res = await fetch(`${DB}/quizzes/${code}.json`);
-    if (!res.ok) throw new Error(res.status === 401 || res.status === 403
-      ? "Không có quyền đọc dữ liệu. Hãy kiểm tra Security Rules của Firebase." : "Lỗi kết nối, vui lòng thử lại.");
-    const data = await res.json();
-    if (!data || !Array.isArray(data.questions) || !data.questions.length) throw new Error("Không tìm thấy đề có mã " + code + ".");
-    quiz = data;
-    const n = quiz.questions.length, un = quiz.questions.filter(q => !(q.a >= 0 && q.a < q.o.length)).length;
-    $("#codeTag").textContent = "Mã đề " + code;
-    $("#qTitle").textContent = quiz.title || "Đề trắc nghiệm";
-    $("#info").replaceChildren();
-    [[`${n} câu hỏi`, ""], ...(un ? [[`${un} câu chưa có đáp án`, "w"]] : [])].forEach(([t, c]) => {
-      const s = document.createElement("span"); s.className = "chip " + c; s.textContent = t; $("#info").appendChild(s);
-    });
-    $("#mins").value = Number(quiz.minutes) >= 0 ? Number(quiz.minutes) : 30;
-    msg.textContent = "";
-    show("s1b");
-  } catch (err) {
-    msg.style.color = "var(--r)"; msg.textContent = err.message;
+  // ---------- tiện ích ----------
+  function el(tag, cls, text) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
   }
-  $("#go").disabled = $("#code").value.length !== 4;
-};
-$("#back").onclick = () => show("s1");
+  // Hiện ĐỦ từ: âm tiết trên bàn mờ, âm tiết sẽ gõ nổi bật
+  function wordNode(word, color) {
+    const [a, ...r] = word.split(' ');
+    const frag = document.createDocumentFragment();
+    frag.appendChild(el('span', 'a', a + ' '));
+    const b = el('span', '', r.join(' '));
+    if (color) b.style.color = color;
+    frag.appendChild(b);
+    return frag;
+  }
+  let toastTimer = 0;
+  function toast(text, err) {
+    const t = $('toast');
+    t.textContent = text; t.className = 'show' + (err ? ' err' : '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { t.className = ''; }, 1600);
+  }
 
-function start() {
-  if (!quiz) return;
-  const input = $("#mins");
-  if (!input.checkValidity()) return input.reportValidity();
-  clearInterval(tick);
-  Q = quiz.questions.map(it => ({
-    q: it.q,
-    o: it.o.map((t, i) => ({ t, ok: i === it.a })),
-    has: it.a >= 0 && it.a < it.o.length
-  }));
-  if ($("#sho").checked) Q.forEach(q => shuffle(q.o));
-  if ($("#shq").checked) shuffle(Q);
-  ans = Q.map(() => -1);
-  wrongPicks = Q.map(() => new Set());
-  solved = Q.map(() => false);
-  tries = Q.map(() => 0);
-  instantMode = $("#instant").checked;
-  cur = 0; done = false;
-  const minutes = Number(input.value);
-  $("#timer").classList.remove("urgent");
-  if (minutes > 0) {
-    deadline = Date.now() + minutes * 60000;
-    $("#timer").classList.remove("hide");
-    updateTimer(); tick = setInterval(updateTimer, 250);
-  } else $("#timer").classList.add("hide");
-  show("s2");
-  render();
-}
-
-function updateTimer() {
-  if (done) return;
-  const left = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
-  $("#timerText").textContent = String(Math.floor(left / 60)).padStart(2, "0") + ":" + String(left % 60).padStart(2, "0");
-  $("#timer").classList.toggle("urgent", left <= 60);
-  if (left === 0) finish(true);
-}
-
-function makeOption(option, index, cls, mark = "") {
-  const el = document.createElement("div");
-  el.className = "opt" + (cls ? " " + cls : "");
-  const k = document.createElement("span"); k.className = "k"; k.textContent = letter(index);
-  const t = document.createElement("span"); t.className = "ot"; t.textContent = option.t;
-  el.append(k, t);
-  if (mark) { const m = document.createElement("span"); m.className = "mk"; m.textContent = mark; el.appendChild(m); }
-  return el;
-}
-
-function render() {
-  if (done || !Q.length) return;
-  const q = Q[cur], answered = ans.filter(a => a >= 0).length, inst = instantMode && q.has;
-  $("#qno").textContent = `Câu ${String(cur + 1).padStart(2, "0")} / ${String(Q.length).padStart(2, "0")}`;
-  $("#qtext").textContent = q.q;
-  $("#pf").style.width = answered / Q.length * 100 + "%";
-  $("#opts").replaceChildren();
-
-  q.o.forEach((option, index) => {
-    const locked = inst && (solved[cur] || wrongPicks[cur].has(index));
-    let cls = ans[cur] === index ? " sel" : "", mark = ans[cur] === index ? "✓" : "";
-    if (inst) {
-      if (solved[cur] && option.ok) { cls = " right"; mark = "✓"; }
-      else if (wrongPicks[cur].has(index)) { cls = " wrong"; mark = "✗"; }
-      else if (solved[cur]) { cls = ""; mark = ""; }
-    }
-    const b = document.createElement("button");
-    b.type = "button"; b.className = "opt" + cls; b.disabled = locked;
-    b.setAttribute("aria-pressed", String(ans[cur] === index));
-    b.append(...makeOption(option, index, "", mark).childNodes);
-    b.onclick = () => {
-      if (done || (inst && (solved[cur] || wrongPicks[cur].has(index)))) return;
-      ans[cur] = ans[cur] === index ? -1 : index;
-      render();
-      $("#opts").children[index]?.focus({ preventScroll: true });
+  // ---------- gọi app ----------
+  async function api(path, body) {
+    const opt = body === undefined ? {} : {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
     };
-    $("#opts").appendChild(b);
+    const r = await fetch(base + path, { ...opt, cache: 'no-store' });
+    if (!r.ok) throw new Error('http ' + r.status);
+    return r.json();
+  }
+
+  async function findApp() {
+    const ports = [];
+    if (location.protocol === 'http:' && location.port) ports.push(+location.port);
+    for (const p of PORTS) if (!ports.includes(p)) ports.push(p);
+    for (const p of ports) {
+      try {
+        const ctl = new AbortController();
+        const to = setTimeout(() => ctl.abort(), 700);
+        const r = await fetch(`http://127.0.0.1:${p}/state`, { cache: 'no-store', signal: ctl.signal });
+        clearTimeout(to);
+        if (r.ok) { base = `http://127.0.0.1:${p}`; return true; }
+      } catch (e) { /* thử cổng khác */ }
+    }
+    return false;
+  }
+
+  async function send(word, chipEl) {
+    if (Date.now() < busyUntil) return;           // chống bấm đúp
+    busyUntil = Date.now() + 700;
+    try {
+      await api('/send', { word });
+      const syl = word.split(' ').slice(1).join(' ');
+      toast('Đã gửi: ' + syl);
+      if (chipEl) { chipEl.classList.add('sent'); setTimeout(() => chipEl.classList.remove('sent'), 900); }
+    } catch (e) { toast('Không gửi được tới app', true); }
+  }
+
+  async function markBad(word) {
+    if (!confirm('Đánh dấu “' + word + '” là không hợp lệ?')) return;
+    try { await api('/bad', { word }); toast('Đã loại: ' + word); } catch (e) { toast('Không gửi được tới app', true); }
+  }
+
+  // bấm giữ lâu = chuột phải trên điện thoại/cảm ứng
+  function bindWord(node, word) {
+    node.addEventListener('click', () => send(word, node));
+    node.addEventListener('contextmenu', ev => { ev.preventDefault(); markBad(word); });
+    let t = 0;
+    node.addEventListener('touchstart', () => { t = setTimeout(() => { t = 0; markBad(word); }, 650); }, { passive: true });
+    ['touchend', 'touchmove', 'touchcancel'].forEach(n => node.addEventListener(n, () => { if (t) { clearTimeout(t); t = 0; } }));
+  }
+
+  // ---------- vẽ ----------
+  function render(s) {
+    state = s;
+    // trạng thái kết nối
+    const dot = $('connDot');
+    if (s.link) { dot.className = 'dot ok'; $('connTxt').textContent = 'Live · đang theo dõi bàn'; }
+    else { dot.className = 'dot warn'; $('connTxt').textContent = 'App OK · chưa có từ từ game'; }
+
+    $('current').textContent = s.current || '—';
+    const sc = $('score'); sc.textContent = '';
+    const m = el('span', 'm', String(s.mine ?? 0)), c = el('span', 'c', ' : '), o = el('span', 'o', String(s.opp ?? 0));
+    sc.append(m, c, o);
+    sc.title = 'Bạn : Đối thủ (số từ đã dùng)';
+
+    const mb = $('modeBtn');
+    mb.textContent = s.mode === 'telex' ? '⌨ Telex' : '📋 Dán';
+    mb.title = s.mode === 'telex' ? 'Đang gõ từng phím Telex (cần bật Unikey/EVKey). Bấm để chuyển sang Dán'
+                                  : 'Đang dán cả âm tiết 1 lần. Bấm để chuyển sang Telex';
+    const ab = $('autoBtn');
+    ab.textContent = s.auto ? '⚡ Bật' : '⚡ Tắt';
+    ab.classList.toggle('on', !!s.auto);
+
+    const res = s.res || {};
+    const bestrow = $('bestrow'), alts = $('alts'), chips = $('chips');
+    bestrow.textContent = ''; alts.textContent = ''; chips.textContent = '';
+
+    if (res.loading) {
+      bestrow.append(el('span', 'msg', 'Đang tải kho từ…'));
+      return;
+    }
+    if (res.empty) {
+      const b = el('span', 'best', 'Hết nước đi'); b.style.color = '#f87171'; b.style.cursor = 'default';
+      bestrow.append(b);
+      if (res.msg) chips.append(el('div', 'msg', res.msg));
+      return;
+    }
+    if (!res.best) {
+      bestrow.append(el('span', 'msg', 'Chờ từ trên bàn…'));
+      return;
+    }
+
+    const best = res.best, color = KIND_COLOR[best.kind] || '#4ade80';
+    bestrow.append(el('span', 'arrow', '→'));
+    const bb = el('button', 'best'); bb.style.color = color;
+    bb.appendChild(wordNode(best.word, color));
+    bb.title = best.reason || '';
+    bindWord(bb, best.word);
+    bestrow.append(bb);
+    const badge = el('span', 'badge', KIND_LABEL[best.kind] || ''); badge.style.color = color;
+    bestrow.append(badge);
+
+    for (const [w] of (res.alts || []).slice(0, 3)) {
+      const b = el('button', 'alt'); b.appendChild(wordNode(w, '#e8edf7'));
+      bindWord(b, w); alts.append(b);
+    }
+    for (const [kind, words] of (res.lists || [])) {
+      for (const w of words) {
+        const b = el('button', 'chip k-' + kind);
+        b.appendChild(document.createTextNode(KIND_MARK[kind] || ''));
+        b.appendChild(wordNode(w));
+        bindWord(b, w); chips.append(b);
+      }
+    }
+  }
+
+  let fails = 0;
+  function offline(err) {
+    $('connDot').className = 'dot err';
+    $('connTxt').textContent = 'Mất kết nối app';
+    if (++fails < 2) return;                       // chờ 2 lần liên tiếp rồi mới hiện hướng dẫn
+    const h = $('hint');
+    if (h.dataset.shown) return;
+    h.dataset.shown = '1'; h.textContent = '';
+    h.append(el('b', '', 'Chưa nói chuyện được với app.'), document.createElement('br'),
+             document.createTextNode('Thử lần lượt:'));
+    const ol = document.createElement('ol');
+    const li1 = el('li', '', 'Đảm bảo app đang chạy bản mới (có file bridge.py cạnh app.py) — tắt hẳn rồi mở lại.');
+    const li2 = el('li', '', 'Mở trang qua app: bấm 🌐 trong bảng Nối Từ, hoặc vào ');
+    const a = el('a', '', 'http://127.0.0.1:8765/'); a.href = 'http://127.0.0.1:8765/';
+    li2.append(a, document.createTextNode(' (cách này không bị trình duyệt chặn như khi mở file trực tiếp).'));
+    const li3 = el('li', '', 'Nếu dùng Chrome/Edge/Brave: cho phép khi trình duyệt hỏi truy cập thiết bị trong mạng nội bộ; ' +
+                             'Brave thì tắt Shields cho trang này.');
+    ol.append(li1, li2, li3); h.appendChild(ol);
+    h.style.display = 'block';
+  }
+  function online() { fails = 0; const h = $('hint'); h.style.display = 'none'; delete h.dataset.shown; }
+
+  // ---------- vòng lặp ----------
+  async function loop() {
+    let ok = !!base;
+    for (;;) {
+      try {
+        if (!base && !(await findApp())) throw new Error('no app');
+        const s = await api('/state');
+        online();
+        if (s.rev !== lastRev) { lastRev = s.rev; render(s); }
+        else if (!ok) render(s);
+        ok = true;
+      } catch (e) {
+        offline(e);
+        ok = false; base = ''; lastRev = -1;
+        await new Promise(r => setTimeout(r, 1200));
+        continue;
+      }
+      await new Promise(r => setTimeout(r, 400));
+    }
+  }
+
+  // ---------- nút điều khiển ----------
+  $('modeBtn').addEventListener('click', async () => {
+    if (!state) return;
+    const mode = state.mode === 'telex' ? 'paste' : 'telex';
+    try { await api('/mode', { mode }); state.mode = mode; render(state); } catch (e) { toast('Không gửi được tới app', true); }
+  });
+  $('autoBtn').addEventListener('click', async () => {
+    if (!state) return;
+    const on = !state.auto;
+    try { await api('/auto', { on }); state.auto = on; render(state); } catch (e) { toast('Không gửi được tới app', true); }
+  });
+  $('resetBtn').addEventListener('click', async () => {
+    if (!confirm('Bắt đầu ván mới? (xóa danh sách từ đã dùng)')) return;
+    try { await api('/reset', {}); toast('Đã bắt đầu ván mới'); } catch (e) { toast('Không gửi được tới app', true); }
   });
 
-  const fb = $("#fb");
-  if (inst && solved[cur]) {
-    fb.className = "fb ok";
-    fb.textContent = "✓ Chính xác!" + (cur === Q.length - 1 ? " Bấm Nộp bài khi hoàn thành." : " Bấm Câu tiếp theo để tiếp tục.");
-  } else if (inst && wrongPicks[cur].size) {
-    fb.className = "fb bad"; fb.textContent = "✗ Chưa đúng, hãy chọn đáp án khác.";
-  } else fb.className = "fb hide";
-
-  const needCheck = inst && !solved[cur];
-  $("#prev").disabled = cur === 0;
-  $("#next").textContent = needCheck ? "Kiểm tra ✓" : cur === Q.length - 1 ? "Nộp bài ✓" : "Câu tiếp theo →";
-  $("#next").disabled = needCheck && ans[cur] < 0;
-  $("#navCount").textContent = `${answered}/${Q.length}`;
-  $("#prog").textContent = `Bạn đã trả lời ${answered} / ${Q.length} câu`;
-  $("#grid").replaceChildren();
-  Q.forEach((_, i) => {
-    const b = document.createElement("button");
-    b.textContent = i + 1;
-    b.className = (ans[i] >= 0 ? "done " : "") + (i === cur ? "now" : "");
-    b.setAttribute("aria-label", `Câu ${i + 1}, ${ans[i] >= 0 ? "đã chọn đáp án" : "chưa làm"}`);
-    b.onclick = () => { $("#s2").classList.remove("nav-open"); cur = i; render(); };
-    $("#grid").appendChild(b);
-  });
-}
-
-function checkAnswer() {
-  const q = Q[cur], i = ans[cur];
-  if (done || !q.has || i < 0 || solved[cur]) return;
-  if (q.o[i].ok) solved[cur] = true;
-  else { wrongPicks[cur].add(i); tries[cur]++; ans[cur] = -1; }
-  render();
-}
-
-function finish(auto = false) {
-  if (done || !Q.length) return;
-  const un = ans.filter(a => a < 0).length;
-  if (!auto && un && (!confirm(`Bạn còn ${un} câu chưa làm. Bạn có chắc muốn nộp bài?`) || done)) return;
-  if (!auto && deadline && !$("#timer").classList.contains("hide") && Date.now() >= deadline) auto = true;
-  done = true; clearInterval(tick); $("#timer").classList.add("hide");
-
-  const scored = Q.filter(q => q.has).length;
-  let right = 0;
-  Q.forEach((q, i) => { if (q.has && ans[i] >= 0 && q.o[ans[i]].ok && (!instantMode || tries[i] === 0)) right++; });
-  const score = scored ? right / scored * 10 : 0;
-  $("#pt").textContent = scored ? score.toLocaleString("vi-VN", { maximumFractionDigits: 2 }) : "—";
-  $("#sl").textContent = scored ? "ĐIỂM / 10" : "CHƯA CÓ ĐÁP ÁN";
-  $("#rc").textContent = right; $("#wc").textContent = scored - right; $("#uc").textContent = Q.length - scored;
-  $("#detail").textContent = scored
-    ? `Đúng ${right} / ${scored} câu được chấm điểm.` + (instantMode ? " Ở chế độ trả lời từng câu, chỉ câu chọn đúng ngay lần đầu mới được tính điểm." : "")
-    : "Đề chưa có đáp án đúng nên chưa thể tính điểm.";
-  $("#sub").textContent = auto ? "Đã hết thời gian. Bài làm của bạn được nộp tự động." : "Mỗi lần luyện tập là một lần tiến bộ.";
-
-  $("#rev").replaceChildren();
-  Q.forEach((q, i) => {
-    const correct = q.has && ans[i] >= 0 && q.o[ans[i]].ok, retried = correct && instantMode && tries[i] > 0;
-    const card = document.createElement("article"); card.className = "card rv";
-    const head = document.createElement("div"); head.className = "top2";
-    const num = document.createElement("div"); num.className = "eyebrow"; num.textContent = `Câu ${String(i + 1).padStart(2, "0")}`;
-    const badge = document.createElement("span");
-    badge.className = "badge " + (!q.has ? "neutral" : correct && !retried ? "good" : "bad");
-    badge.textContent = !q.has ? (ans[i] < 0 ? "Chưa làm · không chấm điểm" : "Không chấm điểm")
-      : retried ? "Đúng sau khi chọn lại" : correct ? "✓ Chính xác"
-      : ans[i] < 0 && !(instantMode && tries[i] > 0) ? "Chưa trả lời" : "Chưa chính xác";
-    head.append(num, badge);
-    const title = document.createElement("div"); title.className = "qtext"; title.textContent = q.q;
-    card.append(head, title);
-    q.o.forEach((o, k) => {
-      const sel = ans[i] === k, tried = sel || (instantMode && wrongPicks[i].has(k));
-      card.appendChild(makeOption(o, k, o.ok ? "right" : tried ? (q.has ? "wrong" : "sel") : "", o.ok ? "✓" : tried ? "•" : ""));
-    });
-    $("#rev").appendChild(card);
-  });
-  show("s3");
-}
-
-$("#start").onclick = start;
-$("#prev").onclick = () => { if (cur > 0) { cur--; render(); } };
-$("#next").onclick = () => {
-  if (instantMode && Q[cur].has && !solved[cur]) checkAnswer();
-  else if (cur < Q.length - 1) { cur++; render(); }
-  else finish(false);
-};
-const toggleNav = o => $("#s2").classList.toggle("nav-open", o);
-$("#navBtn").onclick = () => toggleNav();
-$("#bd").onclick = () => toggleNav(false);
-$("#nc").onclick = () => toggleNav(false);
-document.addEventListener("keydown", e => { if (e.key === "Escape") toggleNav(false); });
-$("#submit").onclick = () => finish(false);
-$("#again").onclick = () => show("s1b");
-$("#home").onclick = () => { clearInterval(tick); $("#code").value = ""; $("#go").disabled = true; show("s1"); };
-document.addEventListener("visibilitychange", () => {
-  if (!document.hidden && !done && !$("#timer").classList.contains("hide")) updateTimer();
-});
+  loop();
+})();
 </script>
 </body>
 </html>
